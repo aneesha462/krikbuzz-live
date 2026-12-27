@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a204e">
+<meta name="description" content="Follow the simulated India vs Australia T20 live. See the score, call the next over, chat and ask about the match.">
+<link rel="icon" href="/logo.svg">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icon192.png">
+<link rel="preload" href="/700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<title>India vs Australia · Krikbuzz Live</title>
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to match</a>
+<header>
+  <div class="wrap mast">
+    <a href="#match" class="brand" aria-label="Krikbuzz Live home"><img src="/logo.svg" alt="">Krikbuzz<span>Live</span></a>
+    <nav aria-label="Main">
+      <a href="#match" data-page="match" aria-current="page"><i data-icon="activity"></i>Match centre</a>
+      <a href="#predictions" data-page="predictions"><i data-icon="target"></i>Predictions</a>
+      <a href="#leaderboard" data-page="leaderboard"><i data-icon="trophy"></i>Leaderboard</a>
+    </nav>
+    <div class="account">
+      <button id="bell" class="icon" title="Wicket alerts" aria-label="Wicket alerts" aria-pressed="false"><i data-icon="bell"></i></button>
+      <button id="signin" class="action"><i data-icon="user"></i><span>Sign in</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content">
+  <h1 class="sr">India versus Australia live match centre</h1>
+  <div id="notice" role="status" hidden></div>
+  <section class="stadium" aria-label="Current score">
+    <div class="matchMeta"><span id="live"><b></b><span>Connecting</span></span><strong>T20 International</strong><span class="venue">Wankhede Stadium, Mumbai</span></div>
+    <div class="sides">
+      <div class="team" id="ind"><img src="/india.svg" alt=""><div><h2>India<i data-icon="bat"></i></h2><div class="score">–</div></div></div>
+      <div class="versus">VS</div>
+      <div class="team" id="aus"><img src="/australia.svg" alt=""><div><h2>Australia<i data-icon="bat"></i></h2><div class="score">–</div></div></div>
+    </div>
+    <div id="situation">Loading match…</div>
+    <div class="strip">
+      <div id="rates"></div>
+      <div class="over"><span>This over</span><div id="dots" aria-label="Current over"></div><strong id="overTotal"></strong></div>
+    </div>
+  </section>
+  <div class="sr" aria-live="polite" id="announce"></div>
+  <div class="columns">
+    <div class="left">
+      <section id="match" class="panel">
+        <div class="tabs" aria-label="Match views">
+          <button class="active" data-tab="feed" aria-pressed="true"><i data-icon="radio"></i>Live feed</button>
+          <button data-tab="scorecard" aria-pressed="false"><i data-icon="chart"></i>Scorecard</button>
+          <button data-tab="chat" aria-pressed="false"><i data-icon="chat"></i>Fan chat<span id="unread" hidden></span></button>
+          <label class="filter" title="Filter deliveries"><select id="filter" aria-label="Filter deliveries"><option>All balls</option><option>Boundaries</option><option>Wickets</option><option>Extras</option></select><i data-icon="down"></i></label>
+        </div>
+        <div id="feed"><div class="empty">Waiting for the match…</div></div>
+        <div id="scorecard" hidden></div>
+        <div id="chat" hidden>
+          <div id="messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
+          <form id="chatForm"><div class="inputBox"><input autocomplete="off" id="message" aria-label="Chat message" placeholder="Share your thoughts…" maxlength="280" required><button aria-label="Send message" type="submit" class="send"><i data-icon="send"></i></button></div>
+          <p class="hint" id="chatStatus" role="status">Be kind. Up to 5 messages every 10 seconds.</p></form>
+        </div>
+      </section>
+      <section id="predictions" class="panel listing" hidden>
+        <h2><i data-icon="target"></i>My predictions</h2>
+        <p>Earn 10 points for an exact pick or 3 for an adjacent bucket. Picks lock on the first delivery.</p>
+        <div id="history"></div>
+      </section>
+      <section id="leaderboard" class="panel listing" hidden>
+        <h2><i data-icon="trophy"></i>Leaderboard</h2>
+        <p>All demo matches · Ranked by points, then exact picks.</p>
+        <div id="rankings"></div>
+      </section>
+    </div>
+    <aside>
+      <section class="panel widget" id="predict">
+        <div class="heading"><h2><i data-icon="target"></i>Predict the over</h2>
+          <button id="info" class="icon" aria-label="How predictions work"><i data-icon="info"></i></button>
+        </div>
+        <p id="prompt">Waiting for next over…</p>
+        <div class="buckets" role="group" aria-label="Runs in the next over">
+          <button data-value="0-5" aria-pressed="false">0–5</button>
+          <button data-value="6-10" aria-pressed="false">6–10</button>
+          <button data-value="11+" aria-pressed="false">11+</button>
+        </div>
+        <button id="lock" class="action"><i data-icon="lock"></i><span>Lock prediction</span></button>
+        <div class="hint" id="pickStatus" role="status" hidden></div>
+      </section>
+      <section class="panel widget" id="ask">
+        <div class="heading"><h2><i data-icon="sparkles"></i>Ask the match</h2><span class="tag" id="aiTag">Stats</span></div>
+        <div id="answer" aria-live="polite"></div>
+        <div class="questions">
+          <button>Who’s the top scorer?</button>
+          <button>How many sixes?</button>
+          <button>Current run rate?</button>
+        </div>
+        <form id="askForm" class="inputBox">
+          <input id="question" aria-label="Ask the match" autocomplete="off" placeholder="Ask a question…" maxlength="300" required>
+          <button type="button" class="icon" id="mic" aria-label="Ask by voice"><i data-icon="mic"></i></button>
+          <button class="send" aria-label="Ask question"><i data-icon="send"></i></button>
+        </form>
+      </section>
+      <section id="recap" class="panel widget" hidden></section>
+    </aside>
+  </div>
+  <footer><span>Simulated T20 · Demo match</span><button id="install" hidden>Install app</button><button id="back">Back to top</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+  <button class="icon close" aria-label="Close"><i data-icon="x"></i></button>
+  <h2 id="title"></h2>
+  <div id="detail"></div>
+  <form id="auth" hidden>
+    <label id="nameLabel" hidden>Display name<input id="name" maxlength="32" autocomplete="nickname"></label>
+    <label>Email<input id="email" type="email" maxlength="254" autocomplete="email" required></label>
+    <label>Password<input id="password" type="password" minlength="8" maxlength="128" placeholder="At least 8 characters" autocomplete="current-password" required></label>
+    <p id="authError" role="alert"></p>
+    <button class="action" id="submitAuth">Sign in</button>
+    <button type="button" id="swap">New here? Create account</button>
+  </form>
+</dialog>
+<noscript>Enable JavaScript to follow the live match.</noscript>
+</body></html>

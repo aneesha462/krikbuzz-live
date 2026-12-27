@@ -1,0 +1,48 @@
+name: krikbuzz
+x-app: &app
+  build: .
+  restart: unless-stopped
+  volumes:
+    - matches:/data
+  environment:
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    LLM_URL: ${LLM_URL:-}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_DISABLE_THINKING: ${LLM_DISABLE_THINKING:-1}
+    LLM_DAILY_BUDGET: ${LLM_DAILY_BUDGET:-400}
+    LLM_RPM: ${LLM_RPM:-8}
+    LLM_CHAT_ASK_RESERVE: ${LLM_CHAT_ASK_RESERVE:-250}
+    LLM_SUMMARY_DAILY: ${LLM_SUMMARY_DAILY:-4}
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    redis:
+      condition: service_healthy
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 15
+  one:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+  two:
+    <<: *app
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      one:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+volumes:
+  matches:

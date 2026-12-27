@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!web/
+!web/**
+!krikbuzz/
+!krikbuzz/**
+krikbuzz/__pycache__/
+!scripts/
+!scripts/entrypoint.py
+scripts/__pycache__/
